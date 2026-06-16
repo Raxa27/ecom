@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Ecom Store</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application" %>
+    <script src="https://js.stripe.com/v3/"></script>
+  </head>
+
+  <body>
+
+    <!-- Navbar -->
+    <nav>
+      <a href="/">Home</a>
+      <a href="/products">Products</a>
+
+      <% if customer_signed_in? %>
+        <a href="/cart">
+          Cart (<%= current_customer.cart&.cart_items&.sum(:quantity) || 0 %>)
+        </a>
+        <a href="/orders">My Orders</a>
+        <a href="/invoices">My Invoices</a>
+        <%= link_to "Logout", destroy_customer_session_path, data: { turbo_method: :delete } %>
+      <% else %>
+        <!-- Guest Cart Count -->
+        <a href="/cart">
+          Cart (<%= session[:cart]&.values&.sum || 0 %>)
+        </a>
+        <a href="/customers/sign_in">Login</a>
+        <a href="/customers/sign_up">Register</a>
+      <% end %>
+      
+        <% if admin_user_signed_in? %>
+          <a href="/admins">Admin Dashboard</a>
+          <%= link_to "Admin Logout", destroy_admin_user_session_path, data: { turbo_method: :delete } %>
+        <% end %>
+
+    <!-- Flash Messages -->
+    <% if notice %>
+      <p class="notice"><%= notice %></p>
+    <% end %>
+    <% if alert %>
+      <p class="alert"><%= alert %></p>
+    <% end %>
+
+    <!-- Main Content -->
+    <main>
+      <%= yield %>
+    </main>
+
+  </body>
+</html>

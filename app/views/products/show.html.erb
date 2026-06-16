@@ -1,0 +1,18 @@
+<div class="product-detail">
+  <h1><%= @product.name %></h1>
+  <p><%= @product.description %></p>
+  <p class="price">$<%= @product.price %></p>
+  <p>Stock Available: <%= @product.stock %></p>
+  <p>Category: <%= @product.category.name %></p>
+
+  <% if @product.stock > 0 %>
+    <%= button_to "Add to Cart", 
+        cart_items_path(product_id: @product.id), 
+        method: :post,
+        class: "btn" %>
+  <% else %>
+    <p class="out-of-stock">Out of Stock</p>
+  <% end %>
+
+  <%= link_to "Back to Products", products_path, class: "btn" %>
+</div>

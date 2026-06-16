@@ -1,0 +1,50 @@
+<h1>Admin Dashboard</h1>
+
+<div class="dashboard-cards">
+  <div class="dash-card">
+    <h2><%= @total_products %></h2>
+    <p>Total Products</p>
+  </div>
+
+  <div class="dash-card">
+    <h2><%= @total_orders %></h2>
+    <p>Total Orders</p>
+  </div>
+
+  <div class="dash-card">
+    <h2><%= @total_customers %></h2>
+    <p>Total Customers</p>
+  </div>
+</div>
+
+<h2>Recent Orders</h2>
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>Order ID</th>
+      <th>Customer</th>
+      <th>Total</th>
+      <th>Status</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @recent_orders.each do |order| %>
+      <tr>
+        <td>#<%= order.id %></td>
+        <td><%= order.customer.email %></td>
+        <td>$<%= order.total_amount %></td>
+        <td class="status-<%= order.status %>">
+          <%= order.status.upcase %>
+        </td>
+        <td><%= order.created_at.strftime("%B %d, %Y") %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<div class="admin-links">
+  <%= link_to "Manage Products", admin_products_path, class: "btn" %>
+  <%= link_to "Manage Categories", admin_categories_path, class: "btn" %>
+  <%= link_to "Manage Orders", admin_orders_path, class: "btn" %>
+</div>

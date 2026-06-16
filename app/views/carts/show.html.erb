@@ -1,0 +1,62 @@
+<h1>My Cart</h1>
+
+<% if @cart_items.empty? %>
+  <p>Your cart is empty!</p>
+  <%= link_to "Shop Now", products_path, class: "btn" %>
+
+<% else %>
+  <table class="cart-table">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if customer_signed_in? %>
+        <% @cart_items.each do |item| %>
+          <tr>
+            <td><%= item.product.name %></td>
+            <td>$<%= item.product.price %></td>
+            <td><%= item.quantity %></td>
+            <td>$<%= item.product.price * item.quantity %></td>
+            <td>
+              <%= button_to "Remove", 
+                  cart_item_path(item), 
+                  method: :delete,
+                  class: "btn btn-danger" %>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <% @cart_items.each do |item| %>
+          <tr>
+            <td><%= item[:product].name %></td>
+            <td>$<%= item[:product].price %></td>
+            <td><%= item[:quantity] %></td>
+            <td>$<%= item[:product].price * item[:quantity] %></td>
+            <td>
+              <%= button_to "Remove",
+                  cart_item_path(item[:product].id),
+                  method: :delete,
+                  class: "btn btn-danger" %>
+            </td>
+          </tr>
+        <% end %>
+      <% end %>
+    </tbody>
+  </table>
+
+  <div class="cart-total">
+    <h3>Total: $<%= @total %></h3>
+  </div>
+
+  <% if customer_signed_in? %>
+    <%= link_to "Proceed to Checkout", new_checkout_path, class: "btn" %>
+  <% else %>
+    <%= link_to "Login to Checkout", new_customer_session_path, class: "btn" %>
+  <% end %>
+<% end %>

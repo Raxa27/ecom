@@ -1,0 +1,30 @@
+<h1>All Orders</h1>
+
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>Order ID</th>
+      <th>Customer</th>
+      <th>Total</th>
+      <th>Status</th>
+      <th>Date</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @orders.each do |order| %>
+      <tr>
+        <td>#<%= order.id %></td>
+        <td><%= order.customer.email %></td>
+        <td>$<%= order.total_amount %></td>
+        <td class="status-<%= order.status %>">
+          <%= order.status.upcase %>
+        </td>
+        <td><%= order.created_at.strftime("%B %d, %Y") %></td>
+        <td>
+          <%= link_to "View", admin_order_path(order), class: "btn" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

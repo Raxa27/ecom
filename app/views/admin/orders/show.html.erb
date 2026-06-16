@@ -1,0 +1,45 @@
+<h1>Order #<%= @order.id %></h1>
+
+<div class="order-card">
+  <p>Customer: <%= @order.customer.email %></p>
+  <p>Total: $<%= @order.total_amount %></p>
+  <p>Current Status: 
+    <span class="status-<%= @order.status %>">
+      <%= @order.status.upcase %>
+    </span>
+  </p>
+
+  <h2>Order Items</h2>
+  <table class="cart-table">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Subtotal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @order_items.each do |item| %>
+        <tr>
+          <td><%= item.product.name %></td>
+          <td><%= item.quantity %></td>
+          <td>$<%= item.price %></td>
+          <td>$<%= item.price * item.quantity %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <h2>Update Status</h2>
+  <%= form_with model: [:admin, @order], method: :patch do |f| %>
+    <div class="form-group">
+      <%= f.select :status, 
+          ["pending", "paid", "shipped", "delivered", "cancelled"],
+          { selected: @order.status } %>
+    </div>
+    <%= f.submit "Update Status", class: "btn" %>
+  <% end %>
+</div>
+
+<%= link_to "Back to Orders", admin_orders_path, class: "btn" %>

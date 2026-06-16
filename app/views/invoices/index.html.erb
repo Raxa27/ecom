@@ -1,0 +1,17 @@
+<h1>My Invoices</h1>
+
+<% if @invoices.empty? %>
+  <p>No invoices yet!</p>
+<% else %>
+  <% @invoices.each do |invoice| %>
+    <div class="order-card">
+      <h3>Invoice #<%= invoice.id %></h3>
+      <p>Amount: $<%= invoice.amount %></p>
+      <p class="status-<%= invoice.status %>">
+        Status: <%= invoice.status.upcase %>
+      </p>
+      <p>Paid At: <%= invoice.paid_at&.strftime("%B %d, %Y") %></p>
+      <%= link_to "View Detail", invoice_path(invoice), class: "btn" %>
+    </div>
+  <% end %>
+<% end %>

@@ -1,0 +1,33 @@
+<h1>All Products</h1>
+<%= link_to "Add New Product", new_admin_product_path, class: "btn" %>
+
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Stock</th>
+      <th>Category</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @products.each do |product| %>
+      <tr>
+        <td><%= product.id %></td>
+        <td><%= product.name %></td>
+        <td>$<%= product.price %></td>
+        <td><%= product.stock %></td>
+        <td><%= product.category.name %></td>
+        <td>
+          <%= link_to "Edit", edit_admin_product_path(product), class: "btn" %>
+          <%= button_to "Delete", admin_product_path(product), 
+              method: :delete,
+              class: "btn btn-danger",
+              data: { confirm: "Are you sure?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,19 @@
+<h1>Invoice #<%= @invoice.id %></h1>
+
+<div class="order-card">
+  <p>Amount: $<%= @invoice.amount %></p>
+  <p>Status: 
+    <span class="status-<%= @invoice.status %>">
+      <%= @invoice.status.upcase %>
+    </span>
+  </p>
+  <p>Paid At: <%= @invoice.paid_at&.strftime("%B %d, %Y %I:%M %p") %></p>
+  <p>Stripe Invoice ID: <%= @invoice.stripe_invoice_id %></p>
+
+  <h2>Order Detail</h2>
+  <p>Order #<%= @order.id %></p>
+  <p>Total: $<%= @order.total_amount %></p>
+
+  <%= link_to "View Order", order_path(@order), class: "btn" %>
+  <%= link_to "Back to Invoices", invoices_path, class: "btn" %>
+</div>

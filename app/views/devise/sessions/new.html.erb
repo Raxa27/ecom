@@ -1,0 +1,32 @@
+<h2>Customer Login</h2>
+
+<% if alert %>
+  <p style="color:red;"><%= alert %></p>
+<% end %>
+
+<%= form_with url: customer_session_path, method: :post do |f| %>
+
+  <div class="form-group">
+    <%= f.label :email %>
+    <%= f.email_field :email, 
+        name: "customer[email]",
+        autofocus: true %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :password %>
+    <%= f.password_field :password, 
+        name: "customer[password]" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.check_box :remember_me, name: "customer[remember_me]" %>
+    <%= f.label :remember_me %>
+  </div>
+
+  <%= f.submit "Login", class: "btn" %>
+
+<% end %>
+
+<%= link_to "Register", new_customer_registration_path %>
+<%= link_to "Forgot Password?"%>

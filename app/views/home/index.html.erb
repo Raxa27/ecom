@@ -1,0 +1,19 @@
+<div class="hero">
+  <h1>Welcome to Ecom Store</h1>
+  <p>Best products at best prices</p>
+  <%= link_to "Shop Now", products_path, class: "btn" %>
+</div>
+
+<div class="featured-products">
+  <h2>Featured Products</h2>
+  <div class="products-grid">
+    <% Product.limit(6).each do |product| %>
+      <div class="product-card">
+        <h3><%= product.name %></h3>
+        <p><%= product.description %></p>
+        <p class="price">$<%= product.price %></p>
+        <%= link_to "View", product_path(product), class: "btn" %>
+      </div>
+    <% end %>
+  </div>
+</div>

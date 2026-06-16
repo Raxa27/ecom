@@ -1,0 +1,33 @@
+<h1>Checkout</h1>
+
+<div class="checkout-summary">
+  <h2>Order Summary</h2>
+  
+  <table class="cart-table">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Subtotal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @cart_items.each do |item| %>
+        <tr>
+          <td><%= item.product.name %></td>
+          <td><%= item.quantity %></td>
+          <td>$<%= item.product.price %></td>
+          <td>$<%= item.product.price * item.quantity %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <h3>Total: $<%= @total %></h3>
+
+  <%= button_to "Pay with Stripe", 
+      checkout_path, 
+      method: :post,
+      class: "btn" %>
+</div>

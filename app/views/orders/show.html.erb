@@ -1,0 +1,46 @@
+<h1>Order #<%= @order.id %></h1>
+
+<div class="order-card">
+  <p>Status: 
+    <span class="status-<%= @order.status %>">
+      <%= @order.status.upcase %>
+    </span>
+  </p>
+  <p>Date: <%= @order.created_at.strftime("%B %d, %Y") %></p>
+
+  <h2>Items Ordered</h2>
+  <table class="cart-table">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Subtotal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @order_items.each do |item| %>
+        <tr>
+          <td><%= item.product.name %></td>
+          <td><%= item.quantity %></td>
+          <td>$<%= item.price %></td>
+          <td>$<%= item.price * item.quantity %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <h3>Total: $<%= @order.total_amount %></h3>
+
+  <% if @invoice %>
+    <div class="invoice-section">
+      <h2>Invoice</h2>
+      <p>Invoice ID: #<%= @invoice.id %></p>
+      <p>Amount: $<%= @invoice.amount %></p>
+      <p>Status: <%= @invoice.status.upcase %></p>
+      <p>Paid At: <%= @invoice.paid_at&.strftime("%B %d, %Y %I:%M %p") %></p>
+    </div>
+  <% end %>
+</div>
+
+<%= link_to "Back to Orders", orders_path, class: "btn" %>

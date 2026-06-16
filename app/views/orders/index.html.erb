@@ -1,0 +1,18 @@
+<h1>My Orders</h1>
+
+<% if @orders.empty? %>
+  <p>No orders yet!</p>
+  <%= link_to "Shop Now", products_path, class: "btn" %>
+<% else %>
+  <% @orders.each do |order| %>
+    <div class="order-card">
+      <h3>Order #<%= order.id %></h3>
+      <p>Total: $<%= order.total_amount %></p>
+      <p class="status-<%= order.status %>">
+        Status: <%= order.status.upcase %>
+      </p>
+      <p>Date: <%= order.created_at.strftime("%B %d, %Y") %></p>
+      <%= link_to "View Detail", order_path(order), class: "btn" %>
+    </div>
+  <% end %>
+<% end %>
